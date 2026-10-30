@@ -39,6 +39,7 @@ unpack it so that you get
         plugin.json
         icon.png
         casement-x2go.exe
+        licenses\
 ```
 
 then restart Casement. Each release also carries the matching source code
@@ -290,7 +291,9 @@ This program is free software under the **GNU General Public License,
 version 3 or later** ([LICENSE](LICENSE)), following x2gokdriveclient, the
 reference KDrive client.
 
-Third-party components built into the program:
+Third-party components built into the program; their licence texts are in
+the release zip's `licenses` folder, with the notices of the code from
+OpenBSD and OpenSSH in libssh2 in `libssh2-parts.txt`:
 
 | Component | Version | Licence | Source |
 |---|---|---|---|

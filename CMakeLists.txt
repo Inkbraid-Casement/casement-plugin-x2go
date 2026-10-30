@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(casement_x2go VERSION 0.1.0 LANGUAGES CXX)
+project(casement_x2go VERSION 0.1.1 LANGUAGES CXX)
 
 if(MSVC)
     # vcpkg's x64-windows-static libraries use the static C runtime; so does

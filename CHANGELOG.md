@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+- The release zip carries the licences of the libraries built into the
+  program in `licenses/`: libssh2 with the notices of the code from OpenBSD
+  and OpenSSH in it, OpenSSL, zlib and nlohmann/json.
+
 ## 0.1.0 (2026-10-23)
 
 - Casement plugin protocol v1 through the shared Casement layer: `hello`,

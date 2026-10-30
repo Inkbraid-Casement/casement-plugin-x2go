@@ -48,10 +48,8 @@ jobs:
       - name: Unit tests
         run: ctest --test-dir build --output-on-failure -L unit
       - name: Package
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force dist/x2go | Out-Null
-          Copy-Item build/casement-x2go.exe, plugin.json, icon.png, LICENSE, README.md, CHANGELOG.md dist/x2go/
+        shell: bash
+        run: ci/package.sh build build/vcpkg_installed/x64-windows-static dist
       - uses: actions/upload-artifact@v4
         with:
           name: casement-x2go-windows-x64

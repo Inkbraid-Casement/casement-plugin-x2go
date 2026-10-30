@@ -2,7 +2,8 @@ name: Release
 
 # Pushing a tag like v0.1.0 builds and tests the plugin and publishes a
 # release with the zip. GitHub adds the tag's source archives to every
-# release, which keeps each binary next to its corresponding source.
+# release, which keeps each binary next to its corresponding source; the zip
+# carries the licences of the libraries built into the program.
 
 on:
   push:
@@ -48,11 +49,11 @@ jobs:
       - run: cmake --build build
       - run: ctest --test-dir build --output-on-failure -L unit
       - name: Package
+        shell: bash
+        run: ci/package.sh build build/vcpkg_installed/x64-windows-static dist
+      - name: Zip
         shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force dist/x2go | Out-Null
-          Copy-Item build/casement-x2go.exe, plugin.json, icon.png, LICENSE, README.md, CHANGELOG.md dist/x2go/
-          Compress-Archive -Path dist/x2go -DestinationPath "casement-x2go-${{ github.ref_name }}-windows-x64.zip"
+        run: Compress-Archive -Path dist/x2go -DestinationPath "casement-x2go-${{ github.ref_name }}-windows-x64.zip"
       - uses: softprops/action-gh-release@v2
         with:
           files: casement-x2go-${{ github.ref_name }}-windows-x64.zip
